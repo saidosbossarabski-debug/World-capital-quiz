@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+:root {
+  --bg-primary: #F0F0F0;
+  --accent-vibrant: #FF3D00; /* Vibrant Orange-Red */
+  --accent-secondary: #00E676; /* Vibrant Green */
+  --accent-tertiary: #2979FF; /* Vibrant Blue */
+  --ink: #000000;
+}
+
+body {
+  @apply bg-[#F0F0F0] text-black font-sans antialiased selection:bg-[#FF3D00] selection:text-white;
+}
+
+.brutal-card {
+  @apply bg-white border-4 border-black rounded-none shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)];
+}
+
+.brutal-btn {
+  @apply px-8 py-4 bg-[#FF3D00] text-white border-4 border-black font-bold uppercase tracking-wider shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] disabled:opacity-50 disabled:translate-x-0 disabled:translate-y-0 disabled:shadow-none;
+}
+
+.brutal-btn-secondary {
+  @apply px-8 py-4 bg-white text-black border-4 border-black font-bold uppercase tracking-wider shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] disabled:opacity-50 disabled:translate-x-0 disabled:translate-y-0 disabled:shadow-none;
+}
+
+.brutal-input {
+  @apply w-full bg-white border-4 border-black px-6 py-4 text-black font-bold placeholder:text-black/30 focus:outline-none focus:bg-[#00E676]/10 transition-all;
+}
+
+.sidebar-item-brutal {
+  @apply w-full flex items-center gap-4 px-6 py-4 border-b-4 border-black transition-all hover:bg-[#2979FF] hover:text-white;
+}
+
+.sidebar-item-brutal.active {
+  @apply bg-[#FF3D00] text-white;
+}
+
+.label-vibrant {
+  @apply text-xs uppercase font-black tracking-widest text-black/40;
+}
+
+.marquee-container {
+  @apply bg-black text-white py-2 overflow-hidden whitespace-nowrap border-y-4 border-black;
+}
+
+.marquee-content {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
